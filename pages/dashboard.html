@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -5,88 +8,371 @@
 
     <link rel="stylesheet" href="../css/dashboard.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 </head>
 
- 
 <body>
+
+    <!-- ==========================
+            NAVBAR
+    =========================== -->
 
     <nav class="navbar">
 
         <div class="logo">
-
             <h2>FinTrack Pro</h2>
-
         </div>
 
         <ul class="nav-links">
 
             <li>
-                <a href="./dashboard.html">Dashboard</a>
+                <a href="dashboard.html">Dashboard</a>
             </li>
 
             <li>
-                <a href="#">Settings</a>
+                <a href="settings.html">Settings</a>
             </li>
 
         </ul>
 
         <div class="nav-buttons">
 
-            <button class="add-btn">
+            <button
+                class="add-btn"
+                id="openModal">
+
                 + Add Transaction
+
             </button>
 
-            <button class="logout-btn">
+            <button
+                class="logout-btn"
+                id="logoutBtn">
+
                 Logout
+
             </button>
 
         </div>
 
     </nav>
 
-    <main class="dashboard">
+    <!-- ==========================
+        WELCOME SECTION
+    =========================== -->
 
-    <section class="summary-cards">
+    <section class="welcome-section">
 
-        <div class="card balance-card">
+        <h2>
 
-            <h3>Current Balance</h3>
+            Welcome,
 
-            <h2>₹0.00</h2>
+            <span id="userName"></span>
 
-        </div>
+            👋
 
-        <div class="card income-card">
-
-            <h3>Total Income</h3>
-
-            <h2>₹0.00</h2>
-
-        </div>
-
-        <div class="card expense-card">
-
-            <h3>Total Expense</h3>
-
-            <h2>₹0.00</h2>
-
-        </div>
-
-        <div class="card transaction-card">
-
-            <h3>Total Transactions</h3>
-
-            <h2>0</h2>
-
-        </div>
+        </h2>
 
     </section>
 
-</main>
+    <main class="dashboard">
 
+        <!-- ==========================
+            SUMMARY CARDS
+        =========================== -->
 
+        <section class="summary-cards">
 
+            <div class="card balance-card">
+
+                <h3>Current Balance</h3>
+
+                <h2 id="balance">₹0.00</h2>
+
+            </div>
+
+            <div class="card income-card">
+
+                <h3>Total Income</h3>
+
+                <h2 id="income">₹0.00</h2>
+
+            </div>
+
+            <div class="card expense-card">
+
+                <h3>Total Expense</h3>
+
+                <h2 id="expense">₹0.00</h2>
+
+            </div>
+
+            <div class="card transaction-card">
+
+                <h3>Total Transactions</h3>
+
+                <h2 id="totalTransactions">0</h2>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
+            CASH FLOW CHART
+        =========================== -->
+
+        <section class="chart-section">
+
+            <div class="chart-header">
+
+                <h2>Cash Flow Overview</h2>
+
+            </div>
+
+            <div class="chart-container">
+
+                <!-- Chart.js will render here -->
+
+                <canvas id="cashFlowChart"></canvas>
+
+            </div>
+
+        </section>
+
+                <!-- ==========================
+            TRANSACTION SECTION
+        =========================== -->
+
+        <section class="transaction-section">
+
+            <div class="transaction-header">
+
+                <h2>Recent Transactions</h2>
+
+                <div class="filter-buttons">
+
+                    <button
+                        class="filter-btn active"
+                        id="allBtn">
+
+                        All
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        id="incomeBtn">
+
+                        Income
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        id="expenseBtn">
+
+                        Expense
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+
+                            <th>Description</th>
+
+                            <th>Category</th>
+
+                            <th>Type</th>
+
+                            <th>Amount</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="transactionTable">
+
+                        <!-- JavaScript will render transactions here -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================
+        ADD TRANSACTION MODAL
+    =========================== -->
+
+    <div
+        class="modal"
+        id="transactionModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Add Transaction</h2>
+
+                <button
+                    class="close-btn"
+                    id="closeModal">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <form id="transactionForm">
+
+                <div class="form-group">
+
+                    <label for="type">
+                        Transaction Type
+                    </label>
+
+                    <select id="type" required>
+
+                        <option value="">Select Type</option>
+
+                        <option value="Income">
+                            Income
+                        </option>
+
+                        <option value="Expense">
+                            Expense
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Enter description"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="amount">
+                        Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="date">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="category">
+                        Category
+                    </label>
+
+                    <select id="category" required>
+
+                        <option value="">Select Category</option>
+
+                        <option>Salary</option>
+
+                        <option>Food & Dining</option>
+
+                        <option>Shopping</option>
+
+                        <option>Recharge & Bills</option>
+
+                        <option>Petrol & Auto</option>
+
+                        <option>Utilities</option>
+
+                        <option>Entertainment</option>
+
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+                <div id="transactionMessage"></div>
+
+                <div class="modal-buttons">
+
+                    <button
+                        type="submit"
+                        class="save-btn">
+
+                        Save Transaction
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelBtn">
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard JS -->
+
+    <script src="../js/dashboard.js"></script>
 
 </body>
 
